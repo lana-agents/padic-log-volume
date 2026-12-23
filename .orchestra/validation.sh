@@ -10,8 +10,8 @@ if ! [ -z "$(git status --porcelain)" ]; then
   exit 1
 fi
 
-# Verify all .lean files are imported.
-lake exe mk_all --lib PadicLogVolume --git --check || exit 1
+# Verify all .lean files are imported (the root file has a copyright header, which mk_all --check alone does not know).
+scripts/check_root_imports.sh PadicLogVolume || exit 1
 
 # Fetch build cache
 lake exe cache get
